@@ -1,0 +1,15 @@
+<%- partial('_partial/head') %>
+<body class="sakura-site <%= is_home() ? 'home' : 'inner' %>">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <section id="main-container">
+    <div id="page" class="site wrapper">
+      <%- partial('_partial/header') %>
+      <main id="main"><%- body %></main>
+    </div>
+    <%- partial('_partial/footer') %>
+  </section>
+  <%- partial('_partial/search') %>
+  <button class="back-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>↑</button>
+</body>
+</html>

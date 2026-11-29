@@ -1,0 +1,5 @@
+<div class="post-meta sakura-meta">
+  <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+  <% const category = post.categories && post.categories.first(); %>
+  <% if (category) { %><span aria-hidden="true">·</span> <a href="<%= url_for(category.path) %>"><%= category.name %></a><% } %>
+</div>

@@ -1,0 +1,10 @@
+  <dialog class="search-dialog" id="site-search" aria-labelledby="search-title" data-index="<%= url_for('/search.json') %>">
+    <div class="dialog-heading">
+      <h2 id="search-title">搜索文章</h2>
+      <form method="dialog"><button class="control dialog-close" aria-label="关闭搜索" type="submit">×</button></form>
+    </div>
+    <label class="visually-hidden" for="search-query">输入关键词</label>
+    <input type="search" id="search-query" placeholder="搜索标题、标签或正文" autocomplete="off" autofocus>
+    <p class="search-status" id="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>

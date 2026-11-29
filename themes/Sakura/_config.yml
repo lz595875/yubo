@@ -1,0 +1,10 @@
+menus:
+  首页: /
+  归档: /archives/
+  图集: /gallery/
+  关于: /about/
+avatar: /art/profile.webp
+covers:
+  - /art/cherry-fuji.webp
+  - /art/pink-anime-girl.webp
+  - /art/flower-shop.webp

@@ -1,0 +1,10 @@
+<footer id="colophon" class="sakura-footer">
+  <div class="sakura-shell">
+    <div class="footer-brand"><span aria-hidden="true">✿</span> <%= config.title %></div>
+    <p>© <%= new Date().getFullYear() %> <%= config.title %> · 由 Hexo 驱动 · <a href="https://github.com/honjun/hexo-theme-sakura">Sakura 主题</a></p>
+    <nav aria-label="页脚导航">
+      <a href="<%= url_for('/rss.xml') %>">RSS 订阅</a>
+      <a href="<%= url_for('/gallery/') %>">插画来源</a>
+    </nav>
+  </div>
+</footer>

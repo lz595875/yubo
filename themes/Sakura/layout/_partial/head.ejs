@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="<%= config.language %>" data-color="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% const title = is_home() ? config.title + ' · ' + config.subtitle : (page.title || page.category || page.tag || '归档') + ' · ' + config.title; %>
+  <title><%= title %></title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <meta name="theme-color" content="#fff8fa">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= page.description || config.description %>">
+  <meta property="og:image" content="<%= full_url_for(page.cover || theme.covers[0]) %>">
+  <link rel="canonical" href="<%= full_url_for(page.path || '/') %>">
+  <link rel="alternate" type="application/rss+xml" title="<%= config.title %> RSS" href="<%= url_for('/rss.xml') %>">
+  <link rel="icon" href="<%= url_for('/art/favicon.png') %>">
+  <% if (is_home() && (!page.current || page.current === 1)) { %>
+  <link rel="preload" as="image" href="<%= url_for(theme.covers[0]) %>">
+  <% } %>
+  <script>
+    try {
+      if (localStorage.getItem('yubo-color') === 'dark') document.documentElement.dataset.color = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="<%= url_for('/css/sakura.css') %>">
+  <link rel="stylesheet" href="<%= url_for('/css/yubo-sakura.css') %>">
+  <script src="<%= url_for('/js/search-and-color.js') %>" defer></script>
+  <script src="<%= url_for('/js/sakura-local.js') %>" defer></script>
+</head>

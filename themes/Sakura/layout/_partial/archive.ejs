@@ -1,0 +1,6 @@
+<div class="sakura-posts">
+  <% page.posts.each((post, index) => { %>
+    <%- partial('_widget/index-items', { index, post }) %>
+  <% }); %>
+  <% if (!page.posts.length) { %><p>这里会显示新发布的文章。</p><% } %>
+</div>

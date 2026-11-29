@@ -1,0 +1,23 @@
+<% const title = page.category || (page.tag ? '#' + page.tag : (page.year ? page.year + (page.month ? ' 年 ' + page.month + ' 月' : ' 年') + '归档' : '文章归档')); %>
+<section class="sakura-shell archive-page" aria-labelledby="archive-title">
+  <header class="page-heading">
+    <h1 id="archive-title"><%= title %></h1>
+  </header>
+  <nav class="pill-list" aria-label="按分类浏览">
+    <a href="<%= url_for('/archives/') %>" <%- !page.category && !page.tag && !page.year ? 'aria-current="page"' : '' %>>全部</a>
+    <% site.categories.sort('name').forEach(category => { %>
+      <a href="<%= url_for(category.path) %>" <%- page.category === category.name ? 'aria-current="page"' : '' %>><%= category.name %><span><%= category.length %></span></a>
+    <% }); %>
+  </nav>
+  <% let lastYear; page.posts.each(post => {
+    const year = date(post.date, 'YYYY');
+    if (lastYear !== year) { lastYear = year; %><h2 class="archive-year"><%= year %></h2><% } %>
+    <article class="archive-entry">
+      <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM.DD') %></time>
+      <div><h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+        <% if (post.description) { %><p><%= post.description %></p><% } %>
+      </div>
+    </article>
+  <% }); %>
+  <%- partial('_partial/pagination') %>
+</section>

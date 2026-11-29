@@ -1,0 +1,16 @@
+<article class="post post-list-thumb<%= index % 2 === 0 ? ' post-list-thumb-left' : '' %>">
+  <div class="post-thumb">
+    <a href="<%= url_for(post.path) %>" tabindex="-1" aria-hidden="true">
+      <img src="<%= url_for(post.cover || theme.covers[0]) %>" alt="" width="520" height="300" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="post-content-wrap">
+    <div class="post-content">
+      <%- partial('_partial/post-meta', { post }) %>
+      <h3 class="post-title"><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+      <div class="float-content">
+        <p><%= post.description || truncate(strip_html(post.excerpt || post.content || '').replace(/\s+/g, ' ').trim(), { length: 85 }) %></p>
+      </div>
+    </div>
+  </div>
+</article>

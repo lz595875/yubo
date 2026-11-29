@@ -1,0 +1,26 @@
+title: 余波
+subtitle: AFTERSIGNAL
+description: 记录电路、代码和生活里的微小信号。
+author: 余波
+language: zh-CN
+timezone: Asia/Shanghai
+url: http://localhost:4000
+permalink: notes/:title/
+public_dir: dist
+theme: Sakura
+per_page: 9
+relative_link: false
+highlight:
+  enable: true
+  line_number: false
+  auto_detect: false
+prismjs:
+  enable: false
+pretty_urls:
+  trailing_index: false
+  trailing_html: true
+feed:
+  type: rss2
+  path: rss.xml
+  limit: 24
+  content: true

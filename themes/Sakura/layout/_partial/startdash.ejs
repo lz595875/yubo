@@ -1,0 +1,17 @@
+<section class="sakura-discovery" aria-labelledby="discovery-title">
+  <h2 class="section-title" id="discovery-title">探索余波</h2>
+  <div class="discovery-grid">
+    <a class="discovery-card" href="<%= url_for('/gallery/') %>">
+      <img src="<%= url_for('/art/pink-anime-girl.webp') %>" alt="" width="420" height="200" loading="lazy" decoding="async">
+      <span>插画图集 <i aria-hidden="true">↗</i></span>
+    </a>
+    <a class="discovery-card" href="<%= url_for('/archives/') %>">
+      <img src="<%= url_for('/art/tokyo-day.webp') %>" alt="" width="420" height="200" loading="lazy" decoding="async">
+      <span>文章归档 <i aria-hidden="true">↗</i></span>
+    </a>
+    <a class="discovery-card" href="<%= url_for('/archives/') %>" data-random-post>
+      <img src="<%= url_for('/art/flower-shop.webp') %>" alt="" width="420" height="200" loading="lazy" decoding="async">
+      <span>随便读一篇 <i aria-hidden="true">↗</i></span>
+    </a>
+  </div>
+</section>

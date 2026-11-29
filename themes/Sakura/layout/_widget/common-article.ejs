@@ -1,0 +1,35 @@
+<% const art = (site.data.gallery || []).find(item => item.path === post.cover); %>
+<article class="article-page">
+  <header class="sakura-article-header<%= post.cover ? ' has-cover' : '' %>">
+    <% if (post.cover) { %><img src="<%= url_for(post.cover) %>" alt="" fetchpriority="high"><% } %>
+    <div class="sakura-shell">
+      <%- partial('_partial/post-meta', { post }) %>
+      <h1><%= post.title %></h1>
+      <% if (post.description) { %><p><%= post.description %></p><% } %>
+    </div>
+  </header>
+  <div class="sakura-shell readable">
+    <% if (art) { %><p class="cover-credit">封面 <a href="<%= url_for('/gallery/') %>"><%= art.title %></a> · <a href="<%= art.source %>"><%= art.author %></a></p><% } %>
+    <% const tocHtml = toc(post.content, { min_depth: 2, max_depth: 3 }); %>
+    <% if (tocHtml) { %>
+    <details class="article-toc" open>
+      <summary>文章目录</summary>
+      <%- tocHtml %>
+    </details>
+    <% } %>
+    <div class="entry-content prose"><%- post.content %></div>
+    <footer class="article-links">
+      <% if (post.tags.length) { %>
+      <div class="pill-list" aria-label="文章标签">
+        <% post.tags.forEach(tag => { %><a href="<%= url_for(tag.path) %>"># <%= tag.name %></a><% }); %>
+      </div>
+      <% } %>
+      <% if (post.prev || post.next) { %>
+      <nav class="article-neighbors" aria-label="相邻文章">
+        <% if (post.prev) { %><a href="<%= url_for(post.prev.path) %>"><span>← 较新文章</span><%= post.prev.title %></a><% } %>
+        <% if (post.next) { %><a href="<%= url_for(post.next.path) %>"><span>较早文章 →</span><%= post.next.title %></a><% } %>
+      </nav>
+      <% } %>
+    </footer>
+  </div>
+</article>

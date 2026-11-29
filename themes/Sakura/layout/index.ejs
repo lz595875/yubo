@@ -1,0 +1,13 @@
+<% const firstPage = !page.current || page.current === 1; %>
+<% if (firstPage) { %><%- partial('_partial/headertop') %><% } %>
+<div id="content" class="site-content sakura-shell home-content">
+  <% if (firstPage) { %><%- partial('_partial/startdash') %><% } %>
+  <section id="latest" class="sakura-latest" aria-labelledby="latest-title">
+    <div class="section-heading">
+      <h2 id="latest-title" class="section-title">最近文章</h2>
+      <a href="<%= url_for('/archives/') %>">查看归档 <span aria-hidden="true">↗</span></a>
+    </div>
+    <%- partial('_partial/archive') %>
+    <%- partial('_partial/pagination') %>
+  </section>
+</div>

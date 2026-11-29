@@ -1,0 +1,22 @@
+<section class="headertop sakura-hero" aria-labelledby="hero-title"
+  data-covers="<%= JSON.stringify(theme.covers.map(path => url_for(path))) %>">
+  <img class="sakura-hero-art" src="<%= url_for(theme.covers[0]) %>" alt="" fetchpriority="high">
+  <figure id="centerbg" class="centerbg">
+    <div class="focusinfo hero-profile">
+      <img class="profile-avatar" src="<%= url_for(theme.avatar) %>" alt="" width="96" height="96">
+      <h1 id="hero-title"><%= config.title %></h1>
+      <p class="hero-subtitle" lang="en"><%= config.subtitle %></p>
+      <p class="hero-description"><%= config.description %></p>
+      <a class="sakura-button" href="#latest">开始阅读 <span aria-hidden="true">↓</span></a>
+    </div>
+  </figure>
+  <div class="petals" aria-hidden="true">
+    <% for (let index = 0; index < 9; index++) { %><i style="--petal-index:<%= index %>"></i><% } %>
+  </div>
+  <div class="hero-switcher" aria-label="切换首页插画">
+    <button class="control" type="button" data-cover-step="-1" aria-label="上一张封面">‹</button>
+    <span id="cover-count" aria-live="polite">1 / <%= theme.covers.length %></span>
+    <button class="control" type="button" data-cover-step="1" aria-label="下一张封面">›</button>
+  </div>
+  <div class="hero-wave" aria-hidden="true"></div>
+</section>
